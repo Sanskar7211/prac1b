@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Data</title>
+
+    <style>
+
+        table{
+            border-collapse: collapse;
+            width: 60%;
+        }
+
+        th, td{
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<h2>Registered Users</h2>
+
+<table>
+
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Password</th>
+    </tr>
+
+    <tbody id="tableData"></tbody>
+
+</table>
+
+<script>
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    let data = "";
+
+    users.forEach(function(user){
+
+        data += `
+        <tr>
+            <td>${user.name}</td>
+            <td>${user.email}</td>
+            <td>${user.password}</td>
+        </tr>
+        `;
+
+    });
+
+    document.getElementById("tableData").innerHTML = data;
+
+</script>
+
+</body>
+</html>
